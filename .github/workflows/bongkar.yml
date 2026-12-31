@@ -10,10 +10,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-        ls bagian-*.zip || exit 0
-        for f in bagian-*.zip; do unzip -oq "$f"; rm "$f"; done
-        git config user.name "github-actions[bot]"
-        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-        git add -A
-        git commit -qm "Pasang website portfolio"
-        git push
+          test -f bagian-6.zip || exit 0
+          for f in bagian-*.zip; do unzip -oq "$f"; rm "$f"; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Pasang website portfolio"
+          git push
